@@ -604,6 +604,7 @@ body {
 .footer {
   padding: var(--space-lg) 0;
   border-top: 1px solid var(--color-border);
+  background: #fff;
 }
 
 .footer .container {
