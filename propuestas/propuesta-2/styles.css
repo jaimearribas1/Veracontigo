@@ -1,0 +1,854 @@
+/* Propuesta 2 — Calidez: tono humano, editorial cálido, formas redondeadas */
+
+:root {
+  --color-bg: #f5f2ee;
+  --color-surface: #fffefb;
+  --color-text: #2d2a26;
+  --color-text-muted: #5a5652;
+  --color-accent: #00A896;
+  --color-accent-soft: #e6f5f3;
+  --color-border: #e5e0d9;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 5rem;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --transition: 0.25s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.container-narrow {
+  max-width: 640px;
+}
+
+.section-quienes .section-text {
+  margin-top: var(--space-sm);
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(245, 242, 238, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: var(--space-md);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+
+.nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: color var(--transition), background var(--transition);
+  white-space: nowrap;
+}
+
+.nav a:hover {
+  color: var(--color-accent);
+}
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff !important;
+  background: var(--color-accent);
+  border-radius: 2em;
+  white-space: nowrap;
+}
+
+.btn-nav:hover {
+  background: #008b7d;
+  color: #fff !important;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 2px;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  padding: calc(72px + var(--space-2xl)) var(--space-md) var(--space-2xl);
+  overflow: hidden;
+}
+
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background: url('https://veracontigo.es/wp-content/uploads/2023/11/home_hero_img.png') center center / cover no-repeat;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.hero-shape {
+  position: absolute;
+  bottom: -20%;
+  right: -10%;
+  width: 60%;
+  max-width: 480px;
+  height: 60%;
+  max-height: 400px;
+  background: var(--color-accent-soft);
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
+  margin: 0 0 var(--space-sm);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 5.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0 0 var(--space-md);
+  color: var(--color-text);
+}
+
+.hero-lead {
+  font-size: 1.1875rem;
+  color: var(--color-text-muted);
+  max-width: 520px;
+  margin: 0 0 var(--space-lg);
+  line-height: 1.7;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem 1.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: background var(--transition), color var(--transition), transform 0.15s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #008b7d;
+  transform: translateY(-1px);
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border-radius: var(--radius);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+}
+
+.btn-secondary:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.respaldo-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-lg) 0 0;
+}
+
+.respaldo-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-muted);
+}
+
+.respaldo-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.benefits-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.who-cards-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.steps-4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Sections */
+.section {
+  padding: var(--space-2xl) 0;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-sm);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 3.5vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 var(--space-md);
+  color: var(--color-text);
+}
+
+.section-lead {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-sm);
+}
+
+.section-text {
+  color: var(--color-text-muted);
+  margin: 0 0 var(--space-sm);
+}
+
+.section-text:last-child {
+  margin-bottom: 0;
+}
+
+/* Gracia: secciones con un poco de aire y contraste sutil */
+.section-gracia {
+  position: relative;
+}
+
+.section-gracia::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, transparent 100%);
+  opacity: 0.4;
+}
+
+.section-gracia-alt {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.section-gracia-alt::before {
+  opacity: 0.6;
+}
+
+/* Intro grid */
+.grid-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.intro-visual {
+  position: sticky;
+  top: 100px;
+}
+
+.section-card-bg {
+  background: url('https://veracontigo.es/wp-content/themes/caminn/assets/images/Frame-18.png') center / cover no-repeat;
+}
+
+.section-card-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.section-visual-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(45, 42, 38, 0.08);
+}
+
+.section-figure {
+  margin: var(--space-lg) 0;
+}
+
+.section-inline-img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  margin: 0 auto;
+}
+
+/* Bloques (sin cards blancas): barra lateral, fondo integrado */
+.block {
+  padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+  border-left: 3px solid var(--color-accent);
+  margin-bottom: var(--space-md);
+  background: transparent;
+}
+
+.block:last-child {
+  margin-bottom: 0;
+}
+
+.grid-blocks {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}
+
+.grid-blocks-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Who cards → estilo bloque (sin caja blanca) */
+.who-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.who-card {
+  padding: var(--space-md) 0 var(--space-md) var(--space-md);
+  border-left: 3px solid var(--color-accent);
+  background: transparent;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  transition: border-color var(--transition);
+}
+
+.who-card:hover {
+  border-left-color: #008b7d;
+}
+
+.who-icon {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.who-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-xs);
+}
+
+.who-card p {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Steps — minimal */
+.who-intro,
+.steps-intro {
+  margin-bottom: var(--space-md);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+}
+
+.step {
+  padding: var(--space-md) 0 0 var(--space-md);
+  background: none;
+  border: none;
+  border-left: 3px solid var(--color-accent);
+  padding-left: var(--space-md);
+  padding-top: 0;
+}
+
+/* Servicios: pasos estilo estructura-1 (número + línea superior + título) */
+.section-how-trama .step {
+  border-left: none;
+  padding-left: 0;
+  border-top: 2px solid var(--color-accent);
+  padding-top: var(--space-md);
+}
+
+.step-num {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-sm);
+}
+
+.step h3 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-xs);
+  color: var(--color-text);
+}
+
+.step p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Servicios con trama de fondo (estructura-1) */
+.section-how-trama,
+.section-trama {
+  background: url('https://veracontigo.es/wp-content/themes/caminn/assets/images/Frame-18.png') center / cover no-repeat;
+}
+
+.section-how-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Testimonial (bloque, sin card blanca) */
+.testimonial-card {
+  padding: var(--space-xl) 0 var(--space-xl) var(--space-lg);
+  margin: var(--space-lg) 0;
+  border-left: 4px solid var(--color-accent);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.testimonial-text {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-text);
+  margin: 0 0 var(--space-sm);
+  line-height: 1.6;
+}
+
+.testimonial-author {
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.trust-line {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin: 0;
+}
+
+/* CTA */
+.section-cta {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.cta-inner {
+  text-align: center;
+}
+
+.cta-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  margin: 0 0 var(--space-sm);
+}
+
+.cta-text {
+  font-size: 1.125rem;
+  opacity: 0.95;
+  margin: 0 0 var(--space-lg);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section-cta .btn-primary {
+  background: #fff;
+  color: var(--color-accent);
+}
+
+.section-cta .btn-primary:hover {
+  background: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.section-cta .section-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Footer */
+.footer {
+  padding: var(--space-lg) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  text-align: center;
+}
+
+.footer-support-img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin: 0 auto var(--space-sm);
+}
+
+.footer-logo img {
+  height: 34px;
+  width: auto;
+  display: block;
+  margin: 0 auto var(--space-sm);
+}
+
+.footer-logo {
+  text-decoration: none;
+}
+
+.footer-legal {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.footer-legal a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.footer-blanco {
+  background: #fff;
+}
+
+/* ========== Estructura 2: Dos columnas ========== */
+.section-blocks .grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.section-blocks .grid-2:last-of-type {
+  margin-bottom: 0;
+}
+
+.section-blocks .block {
+  padding: var(--space-lg) 0 var(--space-lg) var(--space-lg);
+  background: transparent;
+  border-radius: 0;
+  border: none;
+  border-left: 3px solid var(--color-accent);
+}
+
+.section-blocks .block .section-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+}
+
+.section-blocks .block .section-lead,
+.section-blocks .block .section-text {
+  margin-bottom: var(--space-sm);
+  font-size: 0.9375rem;
+}
+
+.section-blocks .block .section-text:last-child {
+  margin-bottom: 0;
+}
+
+.section-blocks .block-highlight {
+  border-left-width: 4px;
+  border-left-color: var(--color-accent);
+}
+
+/* ========== Estructura 3: Bloque único Conócenos ========== */
+.section-conocenos {
+  background: transparent;
+  border-radius: 0;
+  margin: 0 var(--space-md);
+  padding: var(--space-2xl) 0;
+  border: none;
+  border-left: 4px solid var(--color-accent);
+  padding-left: var(--space-lg);
+}
+
+.conocenos-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 var(--space-xl);
+  color: var(--color-text);
+}
+
+.conocenos-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.conocenos-item {
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.conocenos-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.conocenos-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-sm);
+}
+
+.conocenos-item p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+/* Menú hamburguesa: una sola línea o hamburguesa, nunca dos líneas rotas */
+@media (max-width: 1100px) {
+  .nav {
+    display: none;
+  }
+
+  .nav.is-open {
+    display: flex;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    padding: var(--space-lg);
+    background: var(--color-bg);
+    row-gap: 0;
+  }
+
+  .nav.is-open a {
+    width: 100%;
+    text-align: center;
+    padding: var(--space-sm) var(--space-md);
+    font-size: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav.is-open a:last-child {
+    border-bottom: none;
+    margin-top: var(--space-sm);
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .grid-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-visual {
+    position: static;
+  }
+
+  .who-cards,
+  .steps,
+  .who-cards-4,
+  .steps-4,
+  .benefits-grid,
+  .grid-blocks,
+  .grid-blocks-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .section-blocks .grid-2 {
+    grid-template-columns: 1fr;
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-conocenos {
+    margin: 0 var(--space-sm);
+    padding: var(--space-xl) 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: calc(72px + var(--space-xl));
+  }
+
+  .section {
+    padding: var(--space-xl) 0;
+  }
+}
+
+/* Botón volver atrás (sticky) */
+.back-link {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 101;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 2em;
+  box-shadow: 0 2px 12px rgba(45, 42, 38, 0.08);
+  border: 1px solid var(--color-border);
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.back-link:hover {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: var(--color-accent);
+}

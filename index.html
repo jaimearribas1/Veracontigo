@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuestas de home — Vera Contigo</title>
+  <link rel="icon" type="image/png" href="logotipo-vera.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #f5f2ee;
+      --text: #2d2a26;
+      --muted: #5a5652;
+      --accent: #00A896;
+      --accent-hover: #008b7d;
+      --surface: #fffefb;
+      --border: #e5e0d9;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      padding: 2rem 1rem 3rem;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .logo {
+      display: block;
+      margin: 0 auto 2rem;
+      height: 48px;
+      width: auto;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .intro h1 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      margin: 0 0 1.5rem;
+      color: var(--text);
+    }
+    .intro p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0 0 1rem;
+      line-height: 1.75;
+    }
+    .intro p:last-of-type {
+      margin-bottom: 0;
+    }
+    .selector-title {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 1rem;
+      text-align: center;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    .card {
+      display: block;
+      padding: 1.5rem;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    .card h2 {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+      color: var(--accent);
+    }
+    .card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0 0 1rem;
+      line-height: 1.5;
+    }
+    .card .card-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .card:hover .card-link {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="logotipo-vera.png" alt="Vera Contigo" class="logo" />
+
+    <section class="intro">
+      <h1>Propuestas de nueva home</h1>
+      <p>La nueva home se ha planteado con el objetivo de explicar de forma más clara y rápida qué es Vera, a quién va dirigido y en qué situaciones puede ayudar. En la web actual la información está repartida entre varias secciones y con un tono bastante institucional, por lo que el rediseño busca simplificar el mensaje y organizar mejor los contenidos para que cualquier visitante entienda el servicio en pocos segundos.</p>
+      <p>Para ello se ha puesto más foco en las necesidades reales de las personas —soledad, pérdida de autonomía, necesidad de mantenerse activo o apoyo a centros— y en los beneficios concretos del servicio, destacando el acompañamiento profesional, el acceso sencillo desde el hogar y el impacto en la calidad de vida. El objetivo es que la propuesta de valor de Vera sea más directa, comprensible y orientada a facilitar el contacto con el servicio.</p>
+    </section>
+
+    <p class="selector-title">Elige una propuesta para verla</p>
+    <div class="cards">
+      <a href="propuestas/propuesta-1/index.html" class="card">
+        <h2>Propuesta 1 — Estructura clásica</h2>
+        <p>Secciones en columna: Quiénes somos, Qué es Vera, Por qué Vera, Servicios (con trama e imágenes), Confianza y Contacto. Mensaje cercano y ordenado.</p>
+        <span class="card-link">Ver propuesta 1 →</span>
+      </a>
+      <a href="propuestas/propuesta-2/index.html" class="card">
+        <h2>Propuesta 2 — Home nueva</h2>
+        <p>Estructura completa: hero con CTAs, Qué es, Cómo funciona, Para quién, Por qué Vera, Servicios, Tecnología CODIA, Respaldo, Equipo y CTA final.</p>
+        <span class="card-link">Ver propuesta 2 →</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
